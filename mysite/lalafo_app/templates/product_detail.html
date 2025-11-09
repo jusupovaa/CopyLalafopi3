@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.product_name }} - Детали товара</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 30px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-detail-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .image-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-section:hover img {
+            transform: scale(1.05);
+        }
+
+        .no-image {
+            font-size: 5em;
+            color: #bbb;
+        }
+
+        .info-section {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-header {
+            margin-bottom: 30px;
+        }
+
+        .product-title {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .product-price {
+            font-size: 3em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .status-new {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            box-shadow: 0 4px 15px rgba(21, 87, 36, 0.2);
+        }
+
+        .status-used {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            color: #856404;
+            box-shadow: 0 4px 15px rgba(133, 100, 4, 0.2);
+        }
+
+        .product-details {
+            margin-bottom: 30px;
+        }
+
+        .detail-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .detail-label {
+            font-size: 0.9em;
+            color: #718096;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 1.2em;
+            color: #2d3748;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .description-section {
+            margin-bottom: 30px;
+        }
+
+        .description-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .description-text {
+            font-size: 1.05em;
+            color: #4a5568;
+            line-height: 1.8;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 15px;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-top: auto;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 16px 28px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(72, 187, 120, 0.4);
+            grid-column: span 3;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(72, 187, 120, 0.5);
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(245, 101, 101, 0.3);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 101, 101, 0.4);
+        }
+
+        .date-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #718096;
+            font-size: 1em;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 968px) {
+            .product-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .image-section {
+                min-height: 400px;
+            }
+
+            .info-section {
+                padding: 30px;
+            }
+
+            .product-title {
+                font-size: 2em;
+            }
+
+            .product-price {
+                font-size: 2.5em;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-contact {
+                grid-column: span 1;
+            }
+        }
+
+        .info-icon {
+            font-size: 1.2em;
+        }
+
+        /* Анимация появления элементов */
+        .detail-item {
+            animation: fadeIn 0.5s ease backwards;
+        }
+
+        .detail-item:nth-child(1) { animation-delay: 0.1s; }
+        .detail-item:nth-child(2) { animation-delay: 0.2s; }
+        .detail-item:nth-child(3) { animation-delay: 0.3s; }
+        .detail-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'product_list' %}" class="back-link">
+            ⬅️ Назад к списку
+        </a>
+
+        <div class="product-detail-card">
+            <div class="product-layout">
+                <!-- Секция с изображением -->
+                <div class="image-section">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+                    {% else %}
+                    <div class="no-image">📦</div>
+                    {% endif %}
+                </div>
+
+                <!-- Секция с информацией -->
+                <div class="info-section">
+                    <div class="product-header">
+                        <h1 class="product-title">{{ product.product_name }}</h1>
+                        <div class="product-price">{{ product.price }} сом</div>
+
+                        {% if product.product_type %}
+                        <span class="status-badge status-new">✨ Новый товар</span>
+                        {% else %}
+                        <span class="status-badge status-used">🔄 Б/у товар</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="product-details">
+                        <div class="detail-item">
+                            <div class="detail-label">📞 Контактный телефон</div>
+                            <div class="detail-value">{{ product.phone_number }}</div>
+                        </div>
+
+                        {% if product.description %}
+                        <div class="detail-item">
+                            <div class="detail-label">📝 Описание товара</div>
+                            <div class="detail-value">{{ product.description }}</div>
+                        </div>
+                        {% endif %}
+
+                        <div class="detail-item">
+                            <div class="detail-label">📅 Дата создания</div>
+                            <div class="detail-value">{{ product.create_date }}</div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="tel:{{ product.phone_number }}" class="btn btn-contact">
+                            📞 Позвонить продавцу
+                        </a>
+                        <a href="{% url 'product_update' product.pk %}" class="btn btn-edit">
+                            ✏️ Изменить
+                        </a>
+                        <a href="{% url 'product_delete' product.pk %}" class="btn btn-delete">
+                            🗑️ Удалить
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Подтверждение перед удалением
+        document.querySelector('.btn-delete').addEventListener('click', function(e) {
+            if (!confirm('Вы уверены, что хотите удалить этот товар?')) {
+                e.preventDefault();
+            }
+        });
+
+        // Анимация при клике на кнопки
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
